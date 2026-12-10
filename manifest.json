@@ -1,11 +1,11 @@
 {
-    "name": "nosapp",
-    "short_name": "nosapp",
+    "name": "NOS",
+    "short_name": "NOS",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "nosapp: Niraj's own app system",
+    "background_color": "#0B1020",
+    "theme_color": "#0B1020",
+    "description": "A new Flutter project.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
