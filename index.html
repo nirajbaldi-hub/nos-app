@@ -1,73 +1,58 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>NOS</title>
-<meta name="robots" content="noindex,nofollow">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="NOS">
-<meta name="theme-color" content="#0b1714">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="icon-192.png">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#e7efec,#0b1714);--ink:light-dark(#0b1714,#f2f7f5);--mute:light-dark(#4d625b,#9fb5ad);--card:light-dark(#fff,#16302a);--line:light-dark(#c3d4ce,#24443b);--acc:#ff6b4a}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,system-ui,sans-serif}
-form{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
-.b{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;font-size:18px}
-h1{font-size:26px;margin:14px 0 16px}
-input{width:100%;height:48px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:var(--bg);color:inherit;font-size:16px;margin-bottom:10px}
-.r{display:flex;gap:8px}
-button{flex:1;height:46px;border-radius:14px;font:inherit;font-weight:600;cursor:pointer}
-.p{border:0;background:var(--acc);color:#fff}.s{border:1px solid var(--line);background:var(--bg);color:inherit}
-.m{min-height:22px;font-size:14px;color:var(--mute);margin-top:10px}
-</style>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/nos-app/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!--
+    Uncomment the tag below to lay the app out underneath the parts of the
+    screen that the device obstructs, such as a display cutout, the rounded
+    corners of the screen, or a home indicator.
+
+    Without it, the browser keeps the app clear of them, and `SafeArea` and
+    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
+    screen, and it is up to the app to keep its own content out of the way,
+    which is what `SafeArea` is for.
+  -->
+  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="NOS">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>NOS</title>
+  <link rel="manifest" href="manifest.json">
 </head>
 <body>
-<form id="f">
-  <div class="b">N</div>
-  <h1>NOS</h1>
-  <input id="e" type="email" autocomplete="email" placeholder="Email" aria-label="Email" required>
-  <input id="p" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required minlength="8">
-  <div class="r"><button class="p" type="submit">Sign in</button><button class="s" type="button" id="u">Create account</button></div>
-  <div class="m" id="m"></div>
-</form>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>
-{
-const U = 'https://qjiowvidjjhnchvnjoio.supabase.co', K = 'sb_publishable_rQclwKNjZg2FKaqTvOHjxg_VR6ZIBZW';
-const sb = window.supabase.createClient(U, K, { auth: { persistSession: true, autoRefreshToken: true } });
-const $ = id => document.getElementById(id), say = t => { $('m').textContent = t };
-async function open() {
-  const { data } = await sb.auth.getSession(); const s = data && data.session; if (!s) return;
-  say('Opening…');
-  try {
-    const r = await fetch(U + '/functions/v1/nos', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + s.access_token, apikey: K }, body: JSON.stringify({ op: 'shell' }) });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) { if (r.status === 401 || r.status === 403) await sb.auth.signOut(); say(r.status === 403 ? 'Access denied.' : (j.error || 'Could not open.')); return }
-    document.open(); document.write(j.html); document.close();
-  } catch (e) { say('No internet connection.') }
-}
-$('f').addEventListener('submit', async e => {
-  e.preventDefault(); say('Signing in…');
-  const { error } = await sb.auth.signInWithPassword({ email: $('e').value.trim(), password: $('p').value });
-  if (error) return say(error.message); open();
-});
-$('u').onclick = async () => {
-  const email = $('e').value.trim(), password = $('p').value;
-  if (!email || password.length < 8) return say('Enter email and an 8+ character password.');
-  say('Creating account…');
-  const { data, error } = await sb.auth.signUp({ email, password });
-  if (error) return say(error.message);
-  data.session ? open() : say('Check your email to confirm, then sign in.');
-};
-open();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-}
-</script>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
