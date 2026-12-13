@@ -1,6 +1,6 @@
 {
-    "name": "NOS",
-    "short_name": "NOS",
+    "name": "nos",
+    "short_name": "nos",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
